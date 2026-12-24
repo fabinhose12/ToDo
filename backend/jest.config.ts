@@ -15,7 +15,8 @@ const config: Config = {
   rootDir: '.',
   testRegex: '.*\\.spec\\.ts$',
   transform: {
-    '^.+\\.(t|j)s$': 'ts-jest',
+    // O TypeScript 6 exige rootDir (TS5011), que o ts-jest não usa.
+    '^.+\\.(t|j)s$': ['ts-jest', { diagnostics: { ignoreCodes: [5011] } }],
   },
   moduleNameMapper: pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' }),
   collectCoverageFrom: [
